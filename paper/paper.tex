@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\addtolength{\textwidth}{.42in}
+\addtolength{\oddsidemargin}{-.21in}
+\addtolength{\evensidemargin}{-.21in}
+\emergencystretch=1em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\Pe}{\mathrm{Pe}}
+\newcommand{\Ra}{\mathrm{Ra}}
+\newcommand{\T}{\mathbb T}
+\title[Sharp planar wall-to-wall heat transport]{Sharp scaling for steady two-dimensional wall-to-wall heat transport}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{35Q79, 76F25, 80A20}
+\keywords{wall-to-wall transport, passive scalar, enstrophy, streamfunction}
+\date{December 2026}
+\begin{document}\raggedbottom
+\begin{abstract}
+I prove that the maximal steady heat flux between no-slip walls in two dimensions has order
+\(\Pe^{2/3}/(\log\Pe)^{4/3}\) at large P\'eclet number under an enstrophy constraint. The upper bound is uniform in the horizontal period and matches the branching-flow lower bound of Tobasco and Doering for each fixed period. I localize the heat flux by streamfunction value. Advection cannot carry heat across these level sets, and a primitive of the squared cutoff derivative bounds the diffusive leakage. Summing the flux estimate over dyadic distances from the wall recovers the full logarithmic factor. This gives the scaling in Kumar's two planar conjectures and implies an upper bound of order \(\Ra^{1/2}/(\log\Ra)^2\) for steady planar Rayleigh--B\'enard convection.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+How much heat can a steady flow carry from a hot wall to a cold wall if the flow has a fixed budget for squared velocity gradients? In the wall-to-wall model the velocity can be chosen freely subject to incompressibility and the budget. The temperature must solve the stationary advection--diffusion equation. The difficulty is to estimate the cost of carrying heat through the layers near the walls. Tobasco and Doering's branching flows \cite{TD,DT} lose a logarithmic factor relative to the general upper bound. Kumar \cite{K} asked whether this loss is unavoidable in the steady planar problem. I show that it is.
+
+Let \(\Omega_L=\T_L\times(0,1)\) with \(\T_L=\mathbb R/L\mathbb Z\). Use \(\avg{f}\) for the normalized horizontal average at a fixed height. The velocity \(u=(v,w)\) is periodic, divergence-free and zero at both walls. With diffusivity one, the temperature satisfies
+\[
+ u\cdot\nabla T=\Delta T,\qquad T(x,0)=1,\qquad T(x,1)=0.
+\]
+Put \(\Nu(u)=\int_0^1\avg{|\nabla T|^2}\,dz\), and denote its supremum over admissible \(H^1\) velocities with \(\int_0^1\avg{|\nabla u|^2}\,dz\le\Pe^2\) by \(\Nu_{\max}(\Pe,L)\). Here \(T\) is the unique periodic weak solution in \(H^1\). The conductive value is \(1\).
+
+\begin{theorem}\label{main}
+There is a universal \(C\) such that, for every \(L>0\) and \(\Pe\ge2\),
+\[
+ \Nu_{\max}(\Pe,L)\le C\frac{\Pe^{2/3}}{(\log\Pe)^{4/3}}.
+\]
+For each fixed \(L>0\), as \(\Pe\to\infty\), the left side is bounded below by a positive constant times the same expression. In particular the logarithmic power is optimal.
+\end{theorem}
+
+\subsection*{The logarithmic gap}
+Hassanzadeh, Chini and Doering \cite{HCD} formulated the wall-to-wall problem and studied the enstrophy constraint with stress-free walls. For no-slip walls, Tobasco and Doering \cite{TD} exhibited branching flows. The general upper bound in \cite[Theorem~1.2]{DT} is \(O(\Pe^{2/3})\). Souza, Tobasco and Doering \cite{STD} obtained a smaller exponent under a separability assumption. Alben \cite{A} found numerically that branching can outperform simple rolls. The estimate here covers all steady planar flows in the stated class.
+
+For the lower bound I use \cite[Sections 5.1 and 5.4]{DT}. The velocity there has components \((-\psi_z,0,\psi_x)\) independent of the second horizontal variable. Dropping that variable leaves the normalized integrals unchanged. The bulk wave number is an integer multiple of \(2\pi/L\) by the rounding in \cite[Eq.~(5.27)]{DT}, and subsequent doublings preserve periodicity. The threshold for this choice may depend on \(L\).
+
+In Kumar's notation \cite[Eqs.~(1.4)--(1.6)]{K}, the unit strip is translated by half its height and \(P=\Pe^2\). The extra boundedness requirement on velocities leaves the supremum unchanged by the approximation below. Thus for fixed period
+\[
+ Q^s_{\max}(P)\asymp P^{1/3}(\log P)^{-4/3}=o(P^{1/3}).
+\]
+This gives Conjecture~1.3 and the order of growth in Conjecture~1.4 of the arXiv version of \cite{K}. Here \(\asymp\) means two-sided bounds up to constants. I do not determine a limiting prefactor. In three dimensions Kumar's pipe flows attain order \(P^{1/3}\).
+
+\subsection*{Why count layers?}
+Every horizontal cut carries the same net heat flux. Near the bottom wall, select the streamlines whose streamfunction is close to its wall value. Narrowing this selection reduces the heat it can carry at a given height but increases the possible diffusive exchange on the way there. I balance these two costs separately at each distance scale. The same flux must pass every scale, while the total enstrophy and thermal dissipation can each be spent only once. Figure~\ref{layers} illustrates the partition after rescaling.
+
+\begin{figure}[ht]
+\centering
+\input{layers.tex}
+\caption{For a strip of height \(10\), the same flux \(q\) crosses each cut. To bound it on the slab \([4,8]\), compare the truncated flux there with its bottom value. This comparison uses all slabs below height \(8\), with smaller weights for the earlier slabs. The last two units of height can be discarded.}\label{layers}
+\end{figure}
+
+\section{A flux estimate in a tall channel}
+Set \(\delta=\Pe^{-2/3}\). In coordinates \((x/\delta,z/\delta)\), set \(u_*=\delta u\) and keep the temperature unchanged. The equation is unchanged because both \(u_*\cdot\nabla_*T\) and \(\Delta_*T\) gain the factor \(\delta^2\). The new domain has height \(H=\delta^{-1}\) and period \(L/\delta\). Normalized horizontal means are unchanged by this rescaling. Since \(\nabla_* u_*=\delta^2\nabla u\) and \(dz_*=dz/\delta\), the enstrophy integral is multiplied by \(\delta^3\), and the heat flux by \(\delta\). It therefore suffices to prove the following estimate, with no restriction on the period.
+
+\begin{lemma}\label{tall}
+On a periodic strip of height \(H\ge2\), let \(u\) be a steady divergence-free \(H^1\) velocity with no slip at the walls. Let \(T\) solve \(u\cdot\nabla T=\Delta T\), periodically in the horizontal direction. Assume \(T=1\) at the bottom, \(T=0\) at the top and \(\int_0^H\avg{|\nabla u|^2}\,dz\le1\). Then the height-independent flux \(q=\avg{wT-T_z}\) satisfies
+\[
+ q \le C(1+\log H)^{-4/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+I first prove the estimate for smooth fields. The approximation argument following the proof treats \(H^1\) velocities. The flux vector \(J=uT-\nabla T\) is divergence-free, so \(q=\avg{J_z}\) is constant. Integrate \(\nabla\cdot(TJ)=u\cdot\nabla(T^2/2)-|\nabla T|^2\). The advective integral vanishes and the boundary contribution is \(-q\), giving
+\begin{equation}\label{power}
+ q=\int_0^H\avg{|\nabla T|^2}\,dz.
+\end{equation}
+Define \(\psi(x,z)=-\int_0^z v(x,s)\,ds\); incompressibility and \(w(x,0)=0\) give \(w=\psi_x\). In particular \(\psi(x,0)=\psi_z(x,0)=0\) and \(u\cdot\nabla\psi=0\).
+
+\smallskip\noindent\textit{Cut off the flux along streamlines.}
+Use the \(C^1\) cutoff \(g(s)=(1-s^2)_+^2\) and put \(g_K(s)=g(s/K)\) for \(K>0\). Let \(G_K\) and \(B_K\) be the primitives, vanishing at zero, of \(g_K\) and \((g'_K)^2\), respectively. Then integration on \([0,1]\) gives
+\[
+ \|G_K\|_\infty=K\int_0^1(1-t^2)^2\,dt=\frac{8K}{15},\qquad
+ \|B_K\|_\infty=\frac{16}{K}\int_0^1t^2(1-t^2)^2\,dt=\frac{128}{105K}.
+\]
+ The truncated flux \(F_K(z)=\avg{g_K(\psi)J_z}\) obeys
+\begin{equation}\label{diff}
+ F_K(0)=q,\qquad F'_K(z)=-\avg{\nabla g_K(\psi)\cdot\nabla T}.
+\end{equation}
+Indeed, \(\nabla\cdot(g_K(\psi)J)=\nabla g_K(\psi)\cdot J\), and its advective part vanishes by \(u\cdot\nabla\psi=0\). The vertical advective flux itself can be nonzero. Using \(g_K(\psi)w=\partial_x G_K(\psi)\) and periodicity gives
+\[
+ \avg{g_K(\psi)wT}=-\avg{G_K(\psi)T_x}.
+\]
+Consequently,
+\begin{equation}\label{read}
+ |F_K(z)|\le C(K+1)\avg{|\nabla T|^2}^{1/2}.
+\end{equation}
+
+\smallskip\noindent\textit{Estimate the diffusive leakage.}
+The identity \(|\nabla g_K(\psi)|^2=\nabla B_K(\psi)\cdot\nabla\psi\) gives
+\[
+ \int_0^s\avg{|\nabla g_K(\psi)|^2}\,dz
+ =\avg{B_K(\psi)\psi_z}(s)-\int_0^s\avg{B_K(\psi)\Delta\psi}\,dz .
+\]
+Since \(\psi_z(0)=0\), the absolute value of the boundary term is bounded by \((C/K)\int_0^s\avg{|\psi_{zz}|}\,dz\). Since \(\Delta\psi=w_x-v_z\) and \(\psi_{zz}=-v_z\), for every \(s\le H\)
+\begin{equation}\label{cum}
+ \int_0^s\avg{|\nabla g_K(\psi)|^2}\,dz
+ \le (C/K)\int_0^s\avg{|\nabla u|}\,dz.
+\end{equation}
+
+\smallskip\noindent\textit{Combine the two estimates at every distance scale.}
+Let \(N=\lfloor\log_2 H\rfloor\), \(I_0=[0,1]\), and \(I_j=[2^{j-1},2^j]\) for \(1\le j\le N\). Set
+\[
+ e_j=\int_{I_j}\avg{|\nabla u|^2}\,dz,\qquad
+ d_j=\int_{I_j}\avg{|\nabla T|^2}\,dz,\qquad
+ E_i=\sum_{\ell=0}^i 2^{-(i-\ell)/2} e_\ell .
+\]
+The unused interval above \(2^N\) has nonnegative costs, so \(\sum e_j\le1\) and \(\sum d_j\le q\). Cauchy--Schwarz on the slabs and then with geometric weights gives
+\[
+ \int_0^{2^i}\avg{|\nabla u|}\,dz
+ \le\sum_{\ell=0}^i 2^{\ell/2} e_\ell^{1/2}
+ \le C2^{i/2}E_i^{1/2}.
+\]
+Indeed, after factoring out \(2^{i/2}\), use weights \(2^{-(i-\ell)/2}\) in both sums of weighted Cauchy--Schwarz. For each \(j\), define
+\[
+ a_j=\sum_{i=0}^j 2^{-(j-i)/4}E_i,\qquad
+ b_j=\sum_{i=0}^j 2^{-(j-i)/4}d_i.
+\]
+From \eqref{cum} and Cauchy--Schwarz, the variation of the truncated flux on the \(i\)-th slab satisfies
+\[
+ \int_{I_i}|F'_K|\,dz
+ \le \Big(\int_0^{2^i}\avg{|\nabla g_K(\psi)|^2}\,dz\Big)^{1/2}d_i^{1/2}
+ \le C K^{-1/2}2^{i/4} E_i^{1/4}d_i^{1/2}.
+\]
+Only the cutoff cost has been extended to the entire lower strip. Keeping the thermal cost local avoids counting the same thermal energy at every subsequent scale. For \(z\in I_j\), sum through \(j\). After factoring out \(2^{j/4}\), the remaining sum has weights \(r_i=2^{-(j-i)/4}\). H\"older's inequality gives
+\[
+ \sum_{i=0}^j (r_iE_i)^{1/4}(r_i d_i)^{1/2}r_i^{1/4}
+ \le a_j^{1/4} b_j^{1/2}\Big(\sum_{i=0}^j r_i\Big)^{1/4}.
+\]
+The last sum is bounded independently of \(j\), so
+\begin{equation}\label{leak}
+ |F_K(z)-q|\le C K^{-1/2} 2^{j/4} a_j^{1/4}b_j^{1/2}.
+\end{equation}
+Averaging \eqref{read} on \(I_j\), \(j\ge1\), and using \(d_j\le b_j\) bounds the mean of \(|F_K|\) by \(C(K+1)2^{-j/2}b_j^{1/2}\). The two bounds therefore imply
+\[
+ q\le C\bigl(K^{-1/2}2^{j/4}a_j^{1/4}+(K+1)2^{-j/2}\bigr)b_j^{1/2}.
+\]
+Choose \(K=2^{j/2}a_j^{1/6}\) to balance the \(K\)-dependent terms. If \(a_j=0\) use the limit \(K\downarrow0\). In either case
+\begin{equation}\label{per}
+ q\le C\bigl(a_j^{1/6}+2^{-j/2}\bigr)b_j^{1/2}.
+\end{equation}
+
+\smallskip\noindent\textit{Sum over the scales.}
+The ratios \(2^{-1/2}\le3/4\) and \(2^{-1/4}\le7/8\) give geometric sums at most \(4\) and \(8\). Each \(e_\ell\) thus contributes with total weight at most \(32\) to the \(a_j\), and each \(d_i\) with weight at most \(8\) to the \(b_j\). Summing \eqref{per} and using H\"older with exponents \(6,2,3\) and then Cauchy--Schwarz gives, with sums from \(1\) to \(N\),
+\[
+ Nq\le C\left[N^{1/3}\Big(\sum a_j\Big)^{1/6}+
+ \Big(\sum 2^{-j}\Big)^{1/2}\right]\Big(\sum b_j\Big)^{1/2}
+ \le C(N^{1/3}+1)q^{1/2}.
+\]
+Since \(q\ge1/H\) by the temperature drop, division by \(q^{1/2}\) is legitimate. Thus \(q\le C N^{-4/3}\), and \(N\) is comparable to \(1+\log H\) for \(H\ge2\).
+\end{proof}
+
+\subsection*{Extension to finite enstrophy}
+For a periodic \(H^1\) no-slip divergence-free velocity the vertical integral \(\psi=-\int_0^z v(x,s)\,ds\) still gives \(\psi\in H^2\), constant along each wall and with zero normal derivative there. Subtract a smooth function of \(z\) taking these two constants and having zero derivatives at the walls. The remainder has zero value and normal derivative traces, hence is the \(H^2\) limit of smooth periodic functions supported away from the walls. To see this, extend by zero through both walls, compress the support slightly towards the midline in the vertical variable and mollify periodically in \(x\) and locally in \(z\). The zero traces prevent boundary terms through order two. Restoring the smooth function and taking rotated gradients gives smooth no-slip divergence-free approximations in \(H^1\); a scalar contraction if necessary preserves the budget.
+
+For each velocity, subtract \(1-z/H\) from the temperature and apply Lax--Milgram on the periodic space with zero wall traces. This gives a unique \(H^1\) solution because the weak drift form is continuous by the two-dimensional \(H^1\) embedding into \(L^4\), and its diagonal contribution on functions with zero traces vanishes by incompressibility. Coercivity follows from Poincar\'e's inequality. Testing with \((T-1)_+\) and \((-T)_+\) gives \(0\le T\le1\). Smooth approximating velocities give smooth temperatures by elliptic regularity. For the approximations \(u_n,T_n\) put \(S_n=T_n-T\). Then
+\[
+ -\Delta S_n+u_n\cdot\nabla S_n=-\nabla\cdot((u_n-u)T).
+\]
+Testing against \(S_n\), the drift drops out and Cauchy--Schwarz gives
+\[
+ \|\nabla(T_n-T)\|_2^2
+ \le \|T\|_\infty\|u_n-u\|_2\|\nabla(T_n-T)\|_2 .
+\]
+Thus the thermal energy converges. In particular the supremum is unchanged if velocities are required to be smooth, or merely bounded in addition to \(H^1\). The distributional divergence identity for the heat flux and testing with \(T-(1-z/H)\) give \eqref{power} also for weak solutions. In fact \(\int_0^H\avg{J\cdot\nabla T}\,dz=-\int_0^H\avg{|\nabla T|^2}\,dz\) and \(\int_0^H\avg{J\cdot\nabla(1-z/H)}\,dz=-q\). This extends Lemma~\ref{tall}.
+
+The embeddings and approximation just used may depend on the fixed strip. They enter only in passing to the limit, so the constant in the flux estimate is independent of the period. Undoing the rescaling gives Theorem~\ref{main} when \(H\ge2\), since \(\Nu=q/\delta\) and \(\log H=(2/3)\log\Pe\). For the bounded range \(2\le\Pe<2^{3/2}\), monotonicity of the supremum in \(\Pe\) absorbs the difference in a universal constant.
+
+\section{A consequence for steady planar convection}
+The steady momentum equation fixes the enstrophy in terms of the heat flux. This makes it possible to apply the planar bound without estimating the pressure or the inertial term separately.
+\begin{corollary}
+A sufficiently regular steady planar Rayleigh--B\'enard solution with fixed-temperature, no-slip plates and horizontally periodic boundary conditions satisfies
+\[
+ \Nu \le C\frac{\Ra^{1/2}}{(\log\Ra)^2}\qquad(\Ra\ge2),
+\]
+with a universal constant independent of the positive Prandtl number and the period.
+\end{corollary}
+\newpage
+\begin{proof}
+In thermal diffusion units, test
+\[
+ \mathrm{Pr}^{-1}(u\cdot\nabla)u+\nabla p=\Delta u+\Ra T e_z
+\]
+against \(u\), with periodic pressure \(p\) and vertical unit vector \(e_z\). This gives
+\(\int_0^1\avg{|\nabla u|^2}\,dz=\Ra(\Nu-1)\): the inertial and pressure terms do no net work and \(\int_0^1\avg{wT}\,dz=\Nu-1\).
+If \(\Nu\le2\) there is nothing to show up to a constant. Otherwise put \(P=\Ra(\Nu-1)\). For \(\Ra\ge4\), \(P\ge\Ra\) and Theorem~\ref{main} gives \(\Nu\le C(\Ra\Nu)^{1/3}/(\log\Ra)^{4/3}\). Divide by \(\Nu^{1/3}\) and raise to the \(3/2\) power. For \(2\le\Ra<4\), either \(P<4\) and \(\Nu=1+P/\Ra\le3\), or \(P\ge4\) and the upper bound with \(\log P\ge\log4\) bounds \(\Nu\) by a universal constant.
+\end{proof}
+This consequence is an upper bound only. The branching flows used for the lower bound need not satisfy the momentum equation. For a time-dependent planar velocity the space-time flux identity would also involve \(T\partial_t g_K(\psi)\). The steady estimate gives no control of this term.
+
+\section*{Verification scope}
+For an integer \(r\ge0\) and a finite recurrence \(y_i\le x_i+r y_{i-1}/(r+1)\) with nonnegative inputs and outputs, summing gives
+\[
+ \sum_{i=0}^n y_i+r y_n\le (r+1)\sum_{i=0}^n x_i+r y_{-1}.
+\]
+Lean proves this for natural-number data. Clearing denominators extends it to rational data. Lean also checks the factors \(32\) and \(8\) for the two budgets, the rational majorants and the integer arithmetic in the cutoff integrals. Python tests finite rational examples. The integration, estimates for real energies, PDE arguments and convection corollary are proved in the text.
+
+\section*{Use of AI tools}
+I used GPT-6.2 Astra Ultra and other OpenAI tools for literature searches, proof development and checking, manuscript preparation and verification code.
+
+\begin{thebibliography}{9}
+\bibitem{HCD} P. Hassanzadeh, G. P. Chini and C. R. Doering, Wall to wall optimal transport, \emph{J. Fluid Mech.} \textbf{751} (2014), 627--662. \href{https://doi.org/10.1017/jfm.2014.306}{doi:10.1017/jfm.2014.306}.
+\bibitem{TD} I. Tobasco and C. R. Doering, Optimal wall-to-wall transport by incompressible flows, \emph{Phys. Rev. Lett.} \textbf{118} (2017), \href{https://doi.org/10.1103/PhysRevLett.118.264502}{264502}. \href{https://arxiv.org/abs/1612.05199}{arXiv:1612.05199} (2016).
+\bibitem{DT} C. R. Doering and I. Tobasco, On the optimal design of wall-to-wall heat transport, \emph{Comm. Pure Appl. Math.} \textbf{72} (2019), \href{https://doi.org/10.1002/cpa.21832}{2385--2448}. \href{https://arxiv.org/abs/1712.08945}{arXiv:1712.08945}.
+\bibitem{STD} A. N. Souza, I. Tobasco and C. R. Doering, Wall-to-wall optimal transport in two dimensions, \href{https://doi.org/10.1017/jfm.2020.42}{\emph{J. Fluid Mech.} \textbf{889} (2020), A34}.
+\bibitem{A} S. Alben, Transition to branching flows in optimal planar convection, \href{https://doi.org/10.1103/PhysRevFluids.8.074502}{\emph{Phys. Rev. Fluids} \textbf{8} (2023), 074502}.
+\bibitem{K} A. Kumar, Three dimensional branching pipe flows for optimal scalar transport between walls, \emph{Nonlinearity} \textbf{37} (2024), \href{https://doi.org/10.1088/1361-6544/ad789e}{115011}. \href{https://arxiv.org/abs/2205.03367}{arXiv:2205.03367} (2022).
+\end{thebibliography}
+\end{document}

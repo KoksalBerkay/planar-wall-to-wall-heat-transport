@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.85cm,y=.64cm,font=\small]
+\foreach \l/\r/\j/\tint in {0/1/0/6,1/2/1/11,2/4/2/18,4/8/3/30}{
+ \fill[blue!\tint!white] (\l,0) rectangle (\r,1);
+ \node at ({(\l+\r)/2},.5) {\(I_{\j}\)};
+}
+\fill[black!5] (8,0) rectangle (10,1);
+\node[black!65] at (9,.5) {unused};
+\draw (0,0) rectangle (10,1);
+\foreach \x in {0,1,2,4,8,10}{
+ \draw (\x,1) -- (\x,-.1) node[below] {\(\x\)};
+}
+\foreach \x in {1,2,4,8}{
+ \draw[->,thick] (\x-.38,1.36) -- (\x+.38,1.36);
+ \node[above] at (\x,1.36) {\(q\)};
+}
+\node[left] at (0,.5) {bottom};
+\node[right] at (10,.5) {top};
+\node[right] at (10.45,-.42) {\(z\)};
+\end{tikzpicture}

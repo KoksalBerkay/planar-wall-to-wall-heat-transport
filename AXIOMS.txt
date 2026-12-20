@@ -1,0 +1,8 @@
+'PlanarHeat.finiteBalance' depends on axioms: [propext, Quot.sound]
+'PlanarHeat.telescopingThree' depends on axioms: [propext, Quot.sound]
+'PlanarHeat.telescopingSeven' depends on axioms: [propext, Quot.sound]
+'PlanarHeat.enstrophyBudget' depends on axioms: [propext, Quot.sound]
+'PlanarHeat.thermalBudget' depends on axioms: [propext, Quot.sound]
+'PlanarHeat.majorantHalf' does not depend on any axioms
+'PlanarHeat.majorantQuarter' does not depend on any axioms
+'PlanarHeat.cutoffDenominators' does not depend on any axioms
